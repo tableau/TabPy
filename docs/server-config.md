@@ -217,6 +217,23 @@ TABPY_KEY_FILE = C:/path/to/key/file.key
 Note that only PEM-encoded x509 certificates are supported for the secure
 connection scenario.
 
+**Hybrid ML-KEM:** For direct HTTPS, hybrid TLS 1.3 key exchange requires a
+supported Python runtime linked to OpenSSL 3.5 or newer. Negotiation of a hybrid
+group such as `X25519MLKEM768` depends on the TLS capabilities and policies at
+both ends of the connection.
+See the [OpenSSL TLS group documentation](https://docs.openssl.org/3.5/man3/SSL_CONF_cmd/).
+Check the linked library using the same Python interpreter that runs TabPy:
+
+```sh
+python -c "import ssl; print(ssl.OPENSSL_VERSION)"
+```
+
+A separate `openssl` executable or the `cryptography` pip package may use a
+different OpenSSL build. The default `TABPY_MINIMUM_TLS_VERSION`
+of `TLSv1_2` already allows TLS 1.3; classical fallback remains available when
+permitted by the client and server policies. If a reverse proxy terminates
+HTTPS, configure hybrid support on that proxy.
+
 ## Authentication
 
 TabPy supports two authentication methods, which can be enabled independently
