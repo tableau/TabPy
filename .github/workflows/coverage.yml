@@ -9,14 +9,14 @@ jobs:
     
     strategy:
       matrix:
-        python-version: [3.14]
+        python-version: ['3.15']
         os: [ubuntu-latest]
 
     steps:
-    - uses: actions/checkout@v1
+    - uses: actions/checkout@v4
 
     - name: Set up Python ${{ matrix.python-version }}
-      uses: actions/setup-python@v1
+      uses: actions/setup-python@v5
       with:
         python-version: ${{ matrix.python-version }}
 
